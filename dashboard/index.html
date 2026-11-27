@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <!-- ============================================================
+         رأس الصفحة (Head)
+         ============================================================ -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">Nuzul - Admin Dashboard</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Google Fonts: Almarai -->
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+    <!-- ملف التنسيقات الرئيسي -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ============================================================
+         الحاوية الرئيسية (Dashboard Container)
+         ============================================================ -->
+    <div class="dashboard-container">
+
+        <!-- ============================================================
+             القائمة الجانبية (Sidebar)
+             ============================================================ -->
+        <div id="sidebar">
+            <div class="sidebar-header">
+                <img src="./images/5841387120541502851_120.jpg" alt="Logo">
+                <h3 id="sidebarTitle">Nuzul</h3>
+            </div>
+            <ul>
+                <li class="active"><a href="#" data-page="dashboard"><i class="fas fa-chart-line"></i> <span
+                            id="menuDashboard">Dashboard</span></a></li>
+                <li><a href="#" data-page="hotels"><i class="fas fa-hotel"></i> <span id="menuHotels">Hotels</span></a>
+                </li>
+                <li><a href="#" data-page="rooms"><i class="fas fa-door-open"></i> <span id="menuRooms">Rooms</span></a>
+                </li>
+                <li><a href="#" data-page="bookings"><i class="fas fa-calendar-check"></i> <span
+                            id="menuBookings">Bookings</span></a></li>
+                <li><a href="#" data-page="users"><i class="fas fa-users"></i> <span id="menuUsers">Users</span></a>
+                </li>
+                <li><a href="#" data-page="reviews"><i class="fas fa-star"></i> <span
+                            id="menuReviews">Reviews</span></a></li>
+                <li><a href="#" data-page="coupons"><i class="fas fa-tags"></i> <span
+                            id="menuCoupons">Coupons</span></a></li>
+                <li><a href="#" data-page="services"><i class="fas fa-concierge-bell"></i> <span
+                            id="menuServices">Services</span></a></li>
+                <li><a href="#" data-page="settings"><i class="fas fa-cog"></i> <span
+                            id="menuSettings">Settings</span></a></li>
+                <li><a href="#" data-page="profile"><i class="fas fa-user"></i> <span
+                            id="menuProfile">Profile</span></a></li>
+                <li><a href="#" data-page="logout"><i class="fas fa-sign-out-alt"></i> <span
+                            id="menuLogout">Logout</span></a></li>
+            </ul>
+        </div>
+
+        <!-- ============================================================
+             القسم الأيمن (المحتوى)
+             ============================================================ -->
+        <div class="right-section">
+
+            <!-- ============================================================
+                 الناف العلوي (Navbar) مع زر اللغة
+                 ============================================================ -->
+            <div class="navbar">
+                <div class="navbar-left">
+                    <button class="sidebar-toggle" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+                    <img src="./images/5841387120541502851_120.jpg" class="nav-logo">
+                    <h2 id="navTitle">Nuzul</h2>
+                </div>
+                <div class="navbar-right">
+
+                    <!-- ===== زر تغيير اللغة (أيقونة فقط) ===== -->
+                    <div class="language-toggle-icon" id="languageToggle" onclick="window.toggleLanguage()"
+                        title="Toggle Language">
+                        <i class="fas fa-globe"></i>
+                        <span id="langText" style="display:none;">EN</span>
+                    </div>
+
+                    <a href="#" class="nav-icon theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></a>
+                    <div class="notification-wrapper" style="margin-right:8px;">
+                        <button class="nav-icon notification-toggle" id="notificationToggle" title="Notifications" onclick="(function(){var d=document.getElementById('notificationDropdown'); if(d) d.classList.toggle('show');})();" style="position:relative;">
+                            <i class="fas fa-bell"></i>
+                            <span class="badge-count" style="display:none">0</span>
+                        </button>
+                        <div class="notification-dropdown" id="notificationDropdown">
+                            <div class="dropdown-header">
+                                <strong id="notifTitle">Notifications</strong>
+                                <div>
+                                    <span class="mark-read" id="notifMarkRead" onclick="window.markAllAsRead()">Mark all</span>
+                                    <a href="#" id="notifViewAll" style="color:var(--beige); margin-left:8px; text-decoration:none;">View all</a>
+                                </div>
+                            </div>
+                            <div id="notificationList"></div>
+                        </div>
+                    </div>
+                    <div class="user-dropdown" id="userDropdown">
+                        <img src="https://www.gravatar.com/avatar/00000000000000000000000000000000?d=mp"
+                            class="user-avatar" id="userAvatar" alt="Profile">
+                        <span id="userName">Alexander Pierce</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================================
+                 المحتوى الرئيسي (يتغير بواسطة JavaScript)
+                 ============================================================ -->
+            <div class="main-content" id="mainContent"></div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         النوافذ المنبثقة (Modals)
+         ============================================================ -->
+    <!-- نافذة تغيير المظهر -->
+    <div id="themeModal" class="theme-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="themeModalTitle">Choose Theme</h3><span class="close-modal" id="closeThemeModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <button class="theme-option" data-theme="light"><i class="fas fa-sun"></i> <span id="themeLight">Light
+                        Mode</span></button>
+                <button class="theme-option" data-theme="dark"><i class="fas fa-moon"></i> <span id="themeDark">Dark
+                        Mode</span></button>
+                <button class="theme-option" data-theme="auto"><i class="fas fa-adjust"></i> <span id="themeAuto">Auto
+                        (System)</span></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة الملف الشخصي -->
+    <!-- ============================================================
+         نافذة الملف الشخصي
+         ملاحظة API: الباك اند عنده بس GET /api/profile و DELETE /api/profile
+         (حذف الحساب). ما في PUT/PATCH لتحديث الاسم أو الباسورد أو
+         الصورة — لهيك صارت النافذة عرض فقط + خيار حذف الحساب.
+         ============================================================ -->
+    <div id="profileModal" class="theme-modal">
+        <div class="modal-content" style="max-width:450px; max-height:90vh; overflow-y:auto;">
+            <div class="modal-header">
+                <h3><i class="fas fa-user"></i> <span id="profileTitle">My Profile</span></h3>
+                <span class="close-modal" id="closeProfileModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div style="text-align:center; margin-bottom:20px;">
+                    <img src="https://www.gravatar.com/avatar/00000000000000000000000000000000?d=mp" id="profileAvatar"
+                        alt="Profile"
+                        style="width:80px; height:80px; border-radius:50%; border:3px solid var(--gold); object-fit:cover;">
+                </div>
+                <!-- الاسم والإيميل: عرض فقط (GET /profile)، ما في endpoint لتعديلهم -->
+                <div class="form-group">
+                    <label id="profileFullNameLabel">Full Name</label>
+                    <input type="text" id="profileName" class="form-control" value="Alexander Pierce" disabled>
+                </div>
+                <div class="form-group">
+                    <label id="profileEmailLabel">Email Address</label>
+                    <input type="email" id="profileEmail" class="form-control" value="alexander@example.com" disabled>
+                </div>
+
+                <!-- ===== منطقة حذف الحساب (DELETE /api/profile) ===== -->
+                <div style="margin-top:8px; padding-top:16px; border-top:1px solid var(--border-soft);">
+                    <h4 id="profileDangerZoneTitle" style="color:#e74c3c; font-size:15px; margin-bottom:10px;">Delete
+                        Account</h4>
+                    <div class="form-group">
+                        <label id="profileDeleteConfirmLabel">Enter your password to confirm</label>
+                        <input type="password" id="profileDeletePassword" class="form-control"
+                            data-placeholder-key="profileDeletePasswordPlaceholder" placeholder="Enter your password">
+                    </div>
+                    <button class="btn-delete" id="profileDeleteAccountBtn"
+                        style="width:100%; background:#e74c3c; color:#fff; border-radius:40px; padding:8px 20px; font-weight:600;">
+                        <i class="fas fa-user-times"></i> <span id="profileDeleteAccountBtnText">Delete My
+                            Account</span>
+                    </button>
+                </div>
+
+                <div class="modal-buttons">
+                    <button class="btn-cancel" id="cancelProfile"><span id="profileCancel">Close</span></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         نافذة الإعدادات
+         ملاحظة: الإعدادات العامة والإشعارات محلية بهذا المتصفح، أما
+         أكواد الخصم فمربوطة مباشرة بالباك اند عبر /api/coupons.
+         ============================================================ -->
+    <div id="settingsModal" class="theme-modal">
+        <div class="modal-content" style="max-width:500px; max-height:90vh; overflow-y:auto;">
+            <div class="modal-header">
+                <h3><i class="fas fa-cog"></i> <span id="settingsTitle">Settings</span></h3>
+                <span class="close-modal" id="closeSettingsModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="settingsLocalNotice"
+                    style="background:rgba(212,175,55,0.12); border:1px solid rgba(212,175,55,0.3); border-radius:12px; padding:10px 14px; font-size:13px; color:var(--text-soft); display:flex; align-items:center; gap:8px;">
+                    <i class="fas fa-info-circle" style="color:var(--gold);"></i>
+                    <span id="settingsLocalNoticeText">These settings are saved only on this browser/device, not on the
+                        server.</span>
+                </div>
+
+                <h4 id="settingsGeneralTitle">General Settings</h4>
+                <div class="form-group">
+                    <label id="settingsPlatformLabel">Platform Name</label>
+                    <input type="text" id="settingsPlatformName" class="form-control" value="Nuzul">
+                </div>
+                <div class="form-group">
+                    <label id="settingsCurrencyLabel">Currency</label>
+                    <select id="settingsCurrency" class="form-control">
+                        <option value="USD" selected>$ USD</option>
+                        <option value="SYP">ل.س SYP - الليرة السورية الجديدة</option>
+                    </select>
+                </div>
+
+                <div class="modal-buttons">
+                    <button class="btn-cancel" id="cancelSettings"><span id="settingsCancel">Cancel</span></button>
+                    <button class="btn-save" id="saveSettings"><i class="fas fa-save"></i> <span id="settingsSave">Save
+                            Settings</span></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="couponModal" class="theme-modal">
+        <div class="modal-content" style="max-width:520px; max-height:90vh; overflow-y:auto;">
+            <div class="modal-header">
+                <h3><i class="fas fa-tags"></i> <span id="couponModalTitle">Add Coupon</span></h3>
+                <span class="close-modal" id="closeCouponModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="couponId">
+                <div class="form-group">
+                    <label id="couponCodeLabel">Code</label>
+                    <input type="text" id="couponCode" class="form-control" maxlength="100">
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+                    <div class="form-group">
+                        <label id="couponTypeLabel">Discount Type</label>
+                        <select id="couponType" class="form-control">
+                            <option value="percentage">Percentage</option>
+                            <option value="fixed">Fixed</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label id="couponValueLabel">Discount Value</label>
+                        <input type="number" id="couponValue" class="form-control" min="1" step="0.01">
+                    </div>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+                    <div class="form-group">
+                        <label id="couponMaxUsesLabel">Max Uses</label>
+                        <input type="number" id="couponMaxUses" class="form-control" min="1" step="1">
+                    </div>
+                    <div class="form-group">
+                        <label id="couponExpiresLabel">Expires At</label>
+                        <input type="date" id="couponExpiresAt" class="form-control">
+                    </div>
+                </div>
+                <label style="display:flex; align-items:center; gap:8px; margin:10px 0;">
+                    <input type="checkbox" id="couponActive" checked> <span id="couponActiveLabel">Active</span>
+                </label>
+                <div class="modal-buttons">
+                    <button class="btn-cancel" id="cancelCoupon"><span id="couponCancel">Cancel</span></button>
+                    <button class="btn-save" id="saveCoupon"><i class="fas fa-save"></i> <span id="couponSave">Save
+                            Coupon</span></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="serviceModal" class="theme-modal">
+        <div class="modal-content" style="max-width:480px;">
+            <div class="modal-header">
+                <h3><i class="fas fa-concierge-bell"></i> <span id="serviceModalTitle">Add Service</span></h3>
+                <span class="close-modal" id="closeServiceModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="serviceId">
+                <div class="form-group">
+                    <label id="serviceNameArLabel">Service Name (Arabic)</label>
+                    <input type="text" id="serviceNameAr" class="form-control" maxlength="100">
+                </div>
+                <div class="form-group">
+                    <label id="serviceNameEnLabel">Service Name (English)</label>
+                    <input type="text" id="serviceNameEn" class="form-control" maxlength="100">
+                </div>
+                <div class="modal-buttons">
+                    <button class="btn-cancel" id="cancelService"><span id="serviceCancel">Cancel</span></button>
+                    <button class="btn-save" id="saveService"><i class="fas fa-save"></i> <span id="serviceSave">Save
+                            Service</span></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة إضافة فندق -->
+    <div id="addHotelModal" class="theme-modal">
+        <div class="modal-content" style="max-width:600px; max-height:90vh; overflow-y:auto;">
+            <div class="modal-header">
+                <h3><i class="fas fa-plus"></i> <span id="addHotelTitle">Add New Hotel</span></h3>
+                <span class="close-modal" id="closeAddHotelModal">&times;</span>
+            </div>
+            <div class="modal-body">
+
+                <!-- ===== اسم الفندق ===== -->
+                <div class="form-group">
+                    <label id="addHotelNameArLabel">Hotel Name (Arabic) *</label>
+                    <input type="text" id="hotelNameAr" class="form-control"
+                        data-placeholder-key="addHotelNameArPlaceholder" placeholder="أدخل اسم الفندق بالعربية">
+                </div>
+                <div class="form-group">
+                    <label id="addHotelNameEnLabel">Hotel Name (English) *</label>
+                    <input type="text" id="hotelNameEn" class="form-control"
+                        data-placeholder-key="addHotelNameEnPlaceholder" placeholder="Enter hotel name in English">
+                </div>
+
+                <!-- ===== المدينة ===== -->
+                <div class="form-group">
+                    <label id="addHotelCityLabel">City *</label>
+                    <select id="hotelCity" class="form-control">
+                        <option value="دمشق">دمشق</option>
+                        <option value="حلب">حلب</option>
+                        <option value="اللاذقية">اللاذقية</option>
+                        <option value="حماة">حماة</option>
+                        <option value="حمص">حمص</option>
+                        <option value="طرطوس">طرطوس</option>
+                        <option value="إدلب">إدلب</option>
+                        <option value="دير الزور">دير الزور</option>
+                        <option value="الحسكة">الحسكة</option>
+                        <option value="تدمر">تدمر</option>
+                        <option value="السويداء">السويداء</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label id="addHotelDescArLabel">Description (Arabic)</label>
+                    <textarea id="hotelDescriptionAr" class="form-control" rows="3"
+                        data-placeholder-key="addHotelDescArPlaceholder"
+                        placeholder="أدخل وصف الفندق بالعربية"></textarea>
+                </div>
+                <div class="form-group">
+                    <label id="addHotelDescEnLabel">Description (English)</label>
+                    <textarea id="hotelDescriptionEn" class="form-control" rows="3"
+                        data-placeholder-key="addHotelDescEnPlaceholder"
+                        placeholder="Enter hotel description in English"></textarea>
+                </div>
+
+                <!-- ===== التقييم ===== -->
+                <div class="form-group">
+                    <label id="addHotelRatingLabel">Rating *</label>
+                    <select id="hotelRating" class="form-control">
+                        <option value="1">⭐ 1</option>
+                        <option value="2">⭐⭐ 2</option>
+                        <option value="3">⭐⭐⭐ 3</option>
+                        <option value="4" selected>⭐⭐⭐⭐ 4</option>
+                        <option value="5">⭐⭐⭐⭐⭐ 5</option>
+                    </select>
+                </div>
+
+                <!-- ===== صورة الفندق (رفع ملف) ===== -->
+                <div class="form-group">
+                    <label id="addHotelImageLabel">Images (max 5)</label>
+                    <input type="file" id="hotelImageFile" accept="image/*" class="form-control" style="padding:8px;"
+                        multiple>
+                    <div id="addHotelImagesPreview" style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
+                    </div>
+                </div>
+
+                <!-- ===== الموقع الجغرافي ===== -->
+                <div class="form-group">
+                    <label id="addHotelLocationArLabel">العنوان (عربي)</label>
+                    <input type="text" id="hotelLocationAr" class="form-control"
+                        data-placeholder-key="addHotelLocationArPlaceholder" placeholder="مثال: دمشق - حارة القبان">
+                </div>
+                <div class="form-group">
+                    <label id="addHotelLocationEnLabel">Address (English)</label>
+                    <input type="text" id="hotelLocationEn" class="form-control"
+                        data-placeholder-key="addHotelLocationEnPlaceholder"
+                        placeholder="Example: Damascus - Al-Qabban Street">
+                </div>
+
+                <!-- ===== ✅ الخدمات (14 خدمة) ===== -->
+                <div class="form-group">
+                    <label id="addHotelServicesLabel">Services Available</label>
+                    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; text-align:right;">
+
+                        <label class="service-label"
+                            style="font-weight:normal; font-size:13px; display:flex; align-items:center; gap:6px; justify-content:flex-end;">
+                            <input type="checkbox" id="serviceWifi" value="wifi"> إنترنت
+                        </label>
+
+                        <label class="service-label"
+                            style="font-weight:normal; font-size:13px; display:flex; align-items:center; gap:6px; justify-content:flex-end;">
+                            <input type="checkbox" id="serviceDelivery" value="delivery"> توصيل طلبات
+                        </label>
+
+                        <label class="service-label"
+                            style="font-weight:normal; font-size:13px; display:flex; align-items:center; gap:6px; justify-content:flex-end;">
+                            <input type="checkbox" id="serviceGym" value="gym"> نادي رياضي
+                        </label>
+
+                        <label class="service-label"
+                            style="font-weight:normal; font-size:13px; display:flex; align-items:center; gap:6px; justify-content:flex-end;">
+                            <input type="checkbox" id="serviceAirport" value="airportTransfer"> توصيل إلى الفندق
+                        </label>
+
+                        <label class="service-label"
+                            style="font-weight:normal; font-size:13px; display:flex; align-items:center; gap:6px; justify-content:flex-end;">
+                            <input type="checkbox" id="serviceNursery" value="nursery"> حضانة أطفال
+                        </label>
+
+                        <label class="service-label"
+                            style="font-weight:normal; font-size:13px; display:flex; align-items:center; gap:6px; justify-content:flex-end;">
+                            <input type="checkbox" id="serviceSpa" value="spa"> سبا
+                        </label>
+
+                        <label class="service-label"
+                            style="font-weight:normal; font-size:13px; display:flex; align-items:center; gap:6px; justify-content:flex-end;">
+                            <input type="checkbox" id="serviceCafe" value="cafe"> كافيه
+                        </label>
+
+                        <label class="service-label"
+                            style="font-weight:normal; font-size:13px; display:flex; align-items:center; gap:6px; justify-content:flex-end;">
+                            <input type="checkbox" id="serviceRestaurant" value="restaurant"> مطعم
+                        </label>
+
+                        <label class="service-label"
+                            style="font-weight:normal; font-size:13px; display:flex; align-items:center; gap:6px; justify-content:flex-end;">
+                            <input type="checkbox" id="serviceBuffet" value="buffet"> بوفيه مفتوح
+                        </label>
+
+                        <label class="service-label"
+                            style="font-weight:normal; font-size:13px; display:flex; align-items:center; gap:6px; justify-content:flex-end;">
+                            <input type="checkbox" id="serviceWedding" value="wedding"> صالة أفراح
+                        </label>
+
+                        <label class="service-label"
+                            style="font-weight:normal; font-size:13px; display:flex; align-items:center; gap:6px; justify-content:flex-end;">
+                            <input type="checkbox" id="serviceMeeting" value="meeting"> قاعة اجتماعات
+                        </label>
+
+                        <label class="service-label"
+                            style="font-weight:normal; font-size:13px; display:flex; align-items:center; gap:6px; justify-content:flex-end;">
+                            <input type="checkbox" id="serviceParking" value="parking"> باركينغ
+                        </label>
+
+                        <label class="service-label"
+                            style="font-weight:normal; font-size:13px; display:flex; align-items:center; gap:6px; justify-content:flex-end;">
+                            <input type="checkbox" id="servicePool" value="pool"> مسبح
+                        </label>
+
+                        <label class="service-label"
+                            style="font-weight:normal; font-size:13px; display:flex; align-items:center; gap:6px; justify-content:flex-end;">
+                            <input type="checkbox" id="service247" value="247"> خدمة 24 ساعة
+                        </label>
+
+                    </div>
+                </div>
+
+
+                <!-- ===== روابط التواصل ===== -->
+                <div class="form-group">
+                    <label id="addHotelContactLabel">Contact Links</label>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                        <input type="url" id="contactFacebook" class="form-control"
+                            placeholder="https://facebook.com/fourseasons" style="text-align:right;">
+                        <input type="url" id="contactInstagram" class="form-control"
+                            placeholder="https://instagram.com/fourseasons" style="text-align:right;">
+                        <input type="tel" id="contactPhone" class="form-control" placeholder="+963 123 456 789"
+                            style="text-align:right;">
+                        <input type="email" id="contactEmail" class="form-control" placeholder="info@hotel.com"
+                            style="text-align:right;">
+                    </div>
+                </div>
+
+                <!-- ===== الأزرار ===== -->
+                <div class="modal-buttons">
+                    <button class="btn-cancel" id="cancelAddHotel"><span id="addHotelCancel">Cancel</span></button>
+                    <button class="btn-save" id="saveAddHotel"><span id="addHotelSave">Save Hotel</span></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة تعديل فندق (Edit Hotel) - مترجمة بالكامل -->
+
+    <div id="editHotelModal" class="theme-modal">
+        <div class="modal-content" style="max-width:600px; max-height:90vh; overflow-y:auto;">
+            <div class="modal-header">
+                <h3><i class="fas fa-edit"></i> <span id="editHotelTitle">Edit Hotel</span></h3>
+                <span class="close-modal" id="closeEditHotelModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="editHotelId">
+
+                <!-- ===== اسم الفندق ===== -->
+                <div class="form-group">
+                    <label id="editHotelNameArLabel">Hotel Name (Arabic) *</label>
+                    <input type="text" id="editHotelNameAr" class="form-control"
+                        data-placeholder-key="editHotelNameArPlaceholder" placeholder="أدخل اسم الفندق بالعربية">
+                </div>
+                <div class="form-group">
+                    <label id="editHotelNameEnLabel">Hotel Name (English) *</label>
+                    <input type="text" id="editHotelNameEn" class="form-control"
+                        data-placeholder-key="editHotelNameEnPlaceholder" placeholder="Enter hotel name in English">
+                </div>
+
+                <!-- ===== المدينة ===== -->
+                <div class="form-group">
+                    <label id="editHotelCityLabel">City *</label>
+                    <select id="editHotelCity" class="form-control">
+                        <option value="دمشق">دمشق</option>
+                        <option value="حلب">حلب</option>
+                        <option value="اللاذقية">اللاذقية</option>
+                        <option value="حماة">حماة</option>
+                        <option value="حمص">حمص</option>
+                        <option value="طرطوس">طرطوس</option>
+                        <option value="إدلب">إدلب</option>
+                        <option value="دير الزور">دير الزور</option>
+                        <option value="الحسكة">الحسكة</option>
+                        <option value="تدمر">تدمر</option>
+                        <option value="السويداء">السويداء</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label id="editHotelDescArLabel">Description (Arabic)</label>
+                    <textarea id="editHotelDescriptionAr" class="form-control" rows="3"
+                        data-placeholder-key="editHotelDescArPlaceholder"
+                        placeholder="أدخل وصف الفندق بالعربية"></textarea>
+                </div>
+                <div class="form-group">
+                    <label id="editHotelDescEnLabel">Description (English)</label>
+                    <textarea id="editHotelDescriptionEn" class="form-control" rows="3"
+                        data-placeholder-key="editHotelDescEnPlaceholder"
+                        placeholder="Enter hotel description in English"></textarea>
+                </div>
+
+                <!-- ===== التقييم ===== -->
+                <div class="form-group">
+                    <label id="editHotelRatingLabel">Rating *</label>
+                    <select id="editHotelRating" class="form-control">
+                        <option value="1">⭐ 1</option>
+                        <option value="2">⭐⭐ 2</option>
+                        <option value="3">⭐⭐⭐ 3</option>
+                        <option value="4">⭐⭐⭐⭐ 4</option>
+                        <option value="5">⭐⭐⭐⭐⭐ 5</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label id="editHotelStatusLabel">Status *</label>
+                    <select id="editHotelStatus" class="form-control">
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                    </select>
+                </div>
+
+                <!-- ===== صورة الفندق (رفع ملف) ===== -->
+                <div class="form-group">
+                    <label id="editHotelImageLabel">Images (max 5)</label>
+                    <input type="file" id="editHotelImageFile" accept="image/*" class="form-control"
+                        style="padding:8px;" multiple>
+                    <div id="editHotelImagesPreview" style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
+                    </div>
+                </div>
+
+                <!-- ===== الموقع الجغرافي ===== -->
+                <div class="form-group">
+                    <label id="editHotelLocationArLabel">العنوان (عربي)</label>
+                    <input type="text" id="editHotelLocationAr" class="form-control"
+                        data-placeholder-key="editHotelLocationArPlaceholder" placeholder="مثال: دمشق - حارة القبان">
+                </div>
+                <div class="form-group">
+                    <label id="editHotelLocationEnLabel">Address (English)</label>
+                    <input type="text" id="editHotelLocationEn" class="form-control"
+                        data-placeholder-key="editHotelLocationEnPlaceholder"
+                        placeholder="Example: Damascus - Al-Qabban Street">
+                </div>
+
+                <!-- ===== الخدمات ===== -->
+                <div class="form-group">
+                    <label id="editHotelServicesLabel">Services Available</label>
+                    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; text-align:right;">
+
+                        <label class="service-label" data-ar="إنترنت" data-en="WiFi"
+                            style="font-weight:normal; font-size:13px; display:flex; align-items:center; gap:6px; justify-content:flex-end;">
+                            <input type="checkbox" id="editServiceWifi" value="wifi"> إنترنت
+                        </label>
+
+                        <label class="service-label" data-ar="توصيل طلبات" data-en="Delivery"
+                            style="font-weight:normal; font-size:13px; display:flex; align-items:center; gap:6px; justify-content:flex-end;">
+                            <input type="checkbox" id="editServiceDelivery" value="delivery"> توصيل طلبات
+                        </label>
+
+                        <label class="service-label" data-ar="نادي رياضي" data-en="Gym"
+                            style="font-weight:normal; font-size:13px; display:flex; align-items:center; gap:6px; justify-content:flex-end;">
+                            <input type="checkbox" id="editServiceGym" value="gym"> نادي رياضي
+                        </label>
+
+                        <label class="service-label" data-ar="توصيل إلى الفندق" data-en="Airport Transfer"
+                            style="font-weight:normal; font-size:13px; display:flex; align-items:center; gap:6px; justify-content:flex-end;">
+                            <input type="checkbox" id="editServiceAirportTransfer" value="airportTransfer"> توصيل إلى
+                            الفندق
+                        </label>
+
+                        <label class="service-label" data-ar="حضانة أطفال" data-en="Nursery"
+                            style="font-weight:normal; font-size:13px; display:flex; align-items:center; gap:6px; justify-content:flex-end;">
+                            <input type="checkbox" id="editServiceNursery" value="nursery"> حضانة أطفال
+                        </label>
+
+                        <label class="service-label" data-ar="سبا" data-en="Spa"
+                            style="font-weight:normal; font-size:13px; display:flex; align-items:center; gap:6px; justify-content:flex-end;">
+                            <input type="checkbox" id="editServiceSpa" value="spa"> سبا
+                        </label>
+
+                        <label class="service-label" data-ar="كافيه" data-en="Cafe"
+                            style="font-weight:normal; font-size:13px; display:flex; align-items:center; gap:6px; justify-content:flex-end;">
+                            <input type="checkbox" id="editServiceCafe" value="cafe"> كافيه
+                        </label>
+
+                        <label class="service-label" data-ar="مطعم" data-en="Restaurant"
+                            style="font-weight:normal; font-size:13px; display:flex; align-items:center; gap:6px; justify-content:flex-end;">
+                            <input type="checkbox" id="editServiceRestaurant" value="restaurant"> مطعم
+                        </label>
+
+                        <label class="service-label" data-ar="بوفيه مفتوح" data-en="Buffet"
+                            style="font-weight:normal; font-size:13px; display:flex; align-items:center; gap:6px; justify-content:flex-end;">
+                            <input type="checkbox" id="editServiceBuffet" value="buffet"> بوفيه مفتوح
+                        </label>
+
+                        <label class="service-label" data-ar="صالة أفراح" data-en="Wedding Hall"
+                            style="font-weight:normal; font-size:13px; display:flex; align-items:center; gap:6px; justify-content:flex-end;">
+                            <input type="checkbox" id="editServiceWedding" value="wedding"> صالة أفراح
+                        </label>
+
+                        <label class="service-label" data-ar="قاعة اجتماعات" data-en="Meeting Room"
+                            style="font-weight:normal; font-size:13px; display:flex; align-items:center; gap:6px; justify-content:flex-end;">
+                            <input type="checkbox" id="editServiceMeeting" value="meeting"> قاعة اجتماعات
+                        </label>
+
+                        <label class="service-label" data-ar="باركينغ" data-en="Parking"
+                            style="font-weight:normal; font-size:13px; display:flex; align-items:center; gap:6px; justify-content:flex-end;">
+                            <input type="checkbox" id="editServiceParking" value="parking"> باركينغ
+                        </label>
+
+                        <label class="service-label" data-ar="مسبح" data-en="Pool"
+                            style="font-weight:normal; font-size:13px; display:flex; align-items:center; gap:6px; justify-content:flex-end;">
+                            <input type="checkbox" id="editServicePool" value="pool"> مسبح
+                        </label>
+
+                        <label class="service-label" data-ar="خدمة 24 ساعة" data-en="24/7 Service"
+                            style="font-weight:normal; font-size:13px; display:flex; align-items:center; gap:6px; justify-content:flex-end;">
+                            <input type="checkbox" id="editService247" value="247"> خدمة 24 ساعة
+                        </label>
+
+                    </div>
+                </div>
+
+                <!-- ===== روابط التواصل (type="url") ===== -->
+                <div class="form-group">
+                    <label id="editHotelContactLabel">روابط التواصل</label>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                        <input type="url" id="editContactFacebook" class="form-control"
+                            data-placeholder-key="editFacebookPlaceholder"
+                            placeholder="https://facebook.com/fourseasons" style="text-align:right;">
+                        <input type="url" id="editContactInstagram" class="form-control"
+                            data-placeholder-key="editInstagramPlaceholder"
+                            placeholder="https://instagram.com/fourseasons" style="text-align:right;">
+                        <input type="tel" id="editContactPhone" class="form-control"
+                            data-placeholder-key="editPhonePlaceholder" placeholder="+963 123 456 789"
+                            style="text-align:right;">
+                        <input type="email" id="editContactEmail" class="form-control"
+                            data-placeholder-key="editEmailPlaceholder" placeholder="info@hotel.com"
+                            style="text-align:right;">
+                    </div>
+                </div>
+
+                <!-- ===== الأزرار ===== -->
+                <div class="modal-buttons">
+                    <button class="btn-cancel" id="cancelEditHotel"><span id="editHotelCancel">Cancel</span></button>
+                    <button class="btn-save" id="saveEditHotel"><span id="editHotelSave">Update Hotel</span></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         نافذة إضافة غرفة جديدة (Add Room Modal)
+         ============================================================ -->
+    <div id="addRoomModal" class="theme-modal">
+        <div class="modal-content" style="max-width:550px; max-height:90vh; overflow-y:auto;">
+            <div class="modal-header">
+                <h3><i class="fas fa-door-open"></i> <span id="addRoomTitle">Add New Room</span></h3>
+                <span class="close-modal" id="closeAddRoomModal">&times;</span>
+            </div>
+            <div class="modal-body">
+
+                <!-- ===== الفندق ===== -->
+                <div class="form-group">
+                    <label id="addRoomHotelLabel">Hotel *</label>
+                    <select id="addRoomHotel" class="form-control"></select>
+                </div>
+
+                <!-- ===== رقم الغرفة ===== -->
+                <div class="form-group">
+                    <label id="addRoomNumberLabel">Room Number *</label>
+                    <input type="text" id="addRoomNumber" class="form-control"
+                        data-placeholder-key="addRoomNumberPlaceholder" placeholder="e.g. 101">
+                </div>
+
+                <!-- ===== نوع الغرفة ===== -->
+                <div class="form-group">
+                    <label id="addRoomTypeLabel">Room Type *</label>
+                    <select id="addRoomType" class="form-control">
+                        <option value="single" id="addRoomTypeSingleOpt">Single</option>
+                        <option value="double" id="addRoomTypeDoubleOpt">Double</option>
+                        <option value="suite" id="addRoomTypeSuiteOpt">Suite</option>
+                        <option value="deluxe" id="addRoomTypeDeluxeOpt">Deluxe</option>
+                    </select>
+                </div>
+
+                <!-- ===== السعر ===== -->
+                <div class="form-group">
+                    <label id="addRoomPriceLabel">Price per Night ($) *</label>
+                    <input type="number" id="addRoomPrice" class="form-control" min="0" step="1"
+                        data-placeholder-key="addRoomPricePlaceholder" placeholder="100">
+                </div>
+
+                <!-- ===== السعة ===== -->
+                <div class="form-group">
+                    <label id="addRoomCapacityLabel">Capacity (Guests) *</label>
+                    <input type="number" id="addRoomCapacity" class="form-control" min="1" max="10"
+                        data-placeholder-key="addRoomCapacityPlaceholder" placeholder="2">
+                </div>
+
+                <!-- ===== الحالة ===== -->
+                <div class="form-group">
+                    <label id="addRoomStatusLabel">Status *</label>
+                    <select id="addRoomStatus" class="form-control">
+                        <option value="available" id="addRoomStatusAvailableOpt">Available</option>
+                        <option value="booked" id="addRoomStatusBookedOpt">Booked</option>
+                        <option value="maintenance" id="addRoomStatusMaintenanceOpt">Maintenance</option>
+                    </select>
+                </div>
+
+                <!-- ===== صورة الغرفة ===== -->
+                <div class="form-group">
+                    <label id="addRoomImageLabel">Room Image</label>
+                    <input type="file" id="addRoomImage" class="form-control" accept="image/*">
+                    <img id="addRoomImagePreview" src="" alt=""
+                        style="display:none; max-width:150px; max-height:150px; margin-top:10px; border-radius:8px; object-fit:cover; border:1px solid rgba(0,0,0,0.1);">
+                </div>
+
+                <!-- ===== الأزرار ===== -->
+                <div class="modal-buttons">
+                    <button class="btn-cancel" id="cancelAddRoom"><span id="addRoomCancel">Cancel</span></button>
+                    <button class="btn-save" id="saveAddRoom"><span id="addRoomSave">Save Room</span></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         نافذة تعديل غرفة (Edit Room Modal)
+         ============================================================ -->
+    <div id="editRoomModal" class="theme-modal">
+        <div class="modal-content" style="max-width:550px; max-height:90vh; overflow-y:auto;">
+            <div class="modal-header">
+                <h3><i class="fas fa-edit"></i> <span id="editRoomTitle">Edit Room</span></h3>
+                <span class="close-modal" id="closeEditRoomModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="editRoomId">
+
+                <!-- ===== الفندق ===== -->
+                <div class="form-group">
+                    <label id="editRoomHotelLabel">Hotel *</label>
+                    <select id="editRoomHotel" class="form-control"></select>
+                </div>
+
+                <!-- ===== رقم الغرفة ===== -->
+                <div class="form-group">
+                    <label id="editRoomNumberLabel">Room Number *</label>
+                    <input type="text" id="editRoomNumber" class="form-control"
+                        data-placeholder-key="editRoomNumberPlaceholder" placeholder="e.g. 101">
+                </div>
+
+                <!-- ===== نوع الغرفة ===== -->
+                <div class="form-group">
+                    <label id="editRoomTypeLabel">Room Type *</label>
+                    <select id="editRoomType" class="form-control">
+                        <option value="single" id="editRoomTypeSingleOpt">Single</option>
+                        <option value="double" id="editRoomTypeDoubleOpt">Double</option>
+                        <option value="suite" id="editRoomTypeSuiteOpt">Suite</option>
+                        <option value="deluxe" id="editRoomTypeDeluxeOpt">Deluxe</option>
+                    </select>
+                </div>
+
+                <!-- ===== السعر ===== -->
+                <div class="form-group">
+                    <label id="editRoomPriceLabel">Price per Night ($) *</label>
+                    <input type="number" id="editRoomPrice" class="form-control" min="0" step="1"
+                        data-placeholder-key="editRoomPricePlaceholder" placeholder="100">
+                </div>
+
+                <!-- ===== السعة ===== -->
+                <div class="form-group">
+                    <label id="editRoomCapacityLabel">Capacity (Guests) *</label>
+                    <input type="number" id="editRoomCapacity" class="form-control" min="1" max="10"
+                        data-placeholder-key="editRoomCapacityPlaceholder" placeholder="2">
+                </div>
+
+                <!-- ===== الحالة ===== -->
+                <div class="form-group">
+                    <label id="editRoomStatusLabel">Status *</label>
+                    <select id="editRoomStatus" class="form-control">
+                        <option value="available" id="editRoomStatusAvailableOpt">Available</option>
+                        <option value="booked" id="editRoomStatusBookedOpt">Booked</option>
+                        <option value="maintenance" id="editRoomStatusMaintenanceOpt">Maintenance</option>
+                    </select>
+                </div>
+
+                <!-- ===== صورة الغرفة ===== -->
+                <div class="form-group">
+                    <label id="editRoomImageLabel">Room Image</label>
+                    <input type="file" id="editRoomImage" class="form-control" accept="image/*">
+                    <img id="editRoomImagePreview" src="" alt=""
+                        style="display:none; max-width:150px; max-height:150px; margin-top:10px; border-radius:8px; object-fit:cover; border:1px solid rgba(0,0,0,0.1);">
+                </div>
+
+                <!-- ===== الأزرار ===== -->
+                <div class="modal-buttons">
+                    <button class="btn-cancel" id="cancelEditRoom"><span id="editRoomCancel">Cancel</span></button>
+                    <button class="btn-save" id="saveEditRoom"><span id="editRoomSave">Update Room</span></button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- ملاحظة API: "إضافة حجز" من الأدمن انحذفت بالكامل — ما في POST /api/bookings
+     للأدمن/المانجر بالدليل، الحجوزات بتنعمل من طرف الزبون فقط. -->
+
+    <!-- نافذة تعديل حجز -->
+    <div id="editBookingModal" class="theme-modal">
+        <div class="modal-content" style="max-width:500px; max-height:90vh; overflow-y:auto;">
+            <div class="modal-header">
+                <h3><i class="fas fa-edit"></i> <span id="editBookingTitle">Update Booking Status</span></h3>
+                <span class="close-modal" id="closeEditBookingModal">&times;</span>
+            </div>
+            <!-- ============================================================
+             ملاحظة API: PATCH /api/bookings/{id} — تحديث الحالة بس
+             (أدمن/مانجر). باقي بيانات الحجز (الضيف، الفندق، الغرف،
+             التواريخ، المبلغ...) عرض فقط، ما في endpoint لتعديلها.
+             الإلغاء endpoint مستقل (PATCH /bookings/{id}/cancel) —
+             زر "إلغاء" منفصل بجدول الحجوزات، مش جوا هالنافذة.
+             ============================================================ -->
+            <div class="modal-body">
+                <input type="hidden" id="editBookingId">
+
+                <div class="form-group">
+                    <label id="editBookingGuestLabel">Guest Name</label>
+                    <input type="text" id="editBookingGuest" class="form-control" disabled>
+                </div>
+                <div class="form-group">
+                    <label id="editBookingHotelLabel">Hotel</label>
+                    <input type="text" id="editBookingHotel" class="form-control" disabled>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                    <div class="form-group">
+                        <label id="editBookingCheckInLabel">Check In</label>
+                        <input type="text" id="editBookingCheckIn" class="form-control" disabled>
+                    </div>
+                    <div class="form-group">
+                        <label id="editBookingCheckOutLabel">Check Out</label>
+                        <input type="text" id="editBookingCheckOut" class="form-control" disabled>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label id="editBookingAmountLabel">Amount ($)</label>
+                    <input type="text" id="editBookingAmount" class="form-control" disabled>
+                </div>
+                <div class="form-group">
+                    <label id="editBookingPaymentLabel">Payment Method</label>
+                    <input type="text" id="editBookingPayment" class="form-control" disabled>
+                </div>
+
+                <!-- ===== الحقل الوحيد القابل للتعديل ===== -->
+                <div class="form-group">
+                    <label id="editBookingStatusLabel">Status</label>
+                    <select id="editBookingStatus" class="form-control">
+                        <option value="confirmed" id="editBookingStatusConfirmedOpt">Confirmed</option>
+                        <option value="completed" id="editBookingStatusCompletedOpt">Completed</option>
+                    </select>
+                    <!-- ملاحظة: خيار "Cancelled" انشال من هون لأن الباك-إند
+                         يرفضه على هاد المسار (PATCH /bookings/{id}) عمداً؛
+                         الإلغاء لازم يصير حصرياً من زر "إلغاء" المخصص. -->
+                </div>
+
+                <!-- ===== الأزرار ===== -->
+                <div class="modal-buttons">
+                    <button class="btn-cancel" id="cancelEditBooking"><span
+                            id="editBookingCancel">Cancel</span></button>
+                    <button class="btn-save" id="saveEditBooking"><span id="editBookingSave">Update
+                            Booking</span></button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- ============================================================
+     نافذة تأكيد مخصصة (Custom Confirm)
+     ============================================================ -->
+    <div id="customConfirmModal" class="theme-modal">
+        <div class="modal-content" style="max-width:480px; max-height:90vh; overflow-y:auto;">
+            <div class="modal-header">
+                <h3 id="customConfirmTitle" style="color:var(--gold);">
+                    <i class="fas fa-question-circle"></i> تأكيد
+                </h3>
+                <span class="close-modal" id="closeCustomConfirm">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p id="customConfirmMessage"
+                    style="font-size:16px; line-height:2; white-space:pre-line; text-align:right; direction:rtl; padding:10px 0;">
+                    هل أنت متأكد؟
+                </p>
+                <div class="modal-buttons"
+                    style="display:flex; gap:12px; justify-content:center; margin-top:20px; flex-wrap:wrap;">
+                    <button class="btn-cancel" id="customConfirmNo"
+                        style="padding:10px 40px; border-radius:30px; font-size:16px; min-width:100px;">
+                        <span id="confirmNoText">لا</span>
+                    </button>
+                    <button class="btn-save" id="customConfirmYes"
+                        style="padding:10px 40px; border-radius:30px; font-size:16px; min-width:100px; background:var(--gold); color:var(--dark);">
+                        <span id="confirmYesText">نعم</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- ============================================================
+     نافذة تنبيه مخصصة (Custom Alert)
+     ============================================================ -->
+    <div id="customAlertModal" class="theme-modal">
+        <div class="modal-content" style="max-width:420px; max-height:90vh; overflow-y:auto;">
+            <div class="modal-header">
+                <h3 id="customAlertTitleText" style="color:var(--gold);">
+                    <i class="fas fa-info-circle"></i> Alert
+                </h3>
+                <span class="close-modal" id="closeCustomAlert">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p id="customAlertMessage"
+                    style="font-size:15px; line-height:1.8; white-space:pre-line; text-align:right; direction:rtl; padding:6px 0;">
+                </p>
+                <div class="modal-buttons" style="display:flex; justify-content:center; margin-top:10px;">
+                    <button class="btn-save" id="customAlertOkBtn"
+                        style="padding:8px 40px; border-radius:30px; font-size:15px; min-width:100px;">
+                        <span id="customAlertOkText">OK</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- ============================================================
+         نافذة تعديل مستخدم
+         ملاحظة API: الباك اند فعلياً بيدعم بس PATCH /users/{user}/role
+         لتغيير الدور. تعديل الاسم/الإيميل هون محلي بالكامل (localStorage)
+         ومش مرتبط بأي endpoint حقيقي لتحديث بيانات مستخدم — لهيك في
+         إشعار واضح تحت. منطق حماية تغيير الدور (مش قادر تغيّر دورك،
+         تنزّل آخر أدمن، أو تغيّر دور مدير عندو فنادق) محفوظ زي ما هو
+         لأنو هاد فعلاً مطابق لسلوك الباك اند الحقيقي.
+         ============================================================ -->
+    <div id="editUserModal" class="theme-modal">
+        <div class="modal-content" style="max-width:500px;">
+            <div class="modal-header">
+                <h3><i class="fas fa-user-edit"></i> <span id="editUserTitle">Edit User</span></h3>
+                <span class="close-modal" id="closeEditUserModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="editUserId">
+                <div class="form-group">
+                    <label id="editUserNameLabel">Full Name</label>
+                    <input type="text" id="editUserName" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label id="editUserEmailLabel">Email Address</label>
+                    <input type="email" id="editUserEmail" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label id="editUserPhoneLabel">Phone</label>
+                    <input type="tel" id="editUserPhone" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label id="editUserRoleLabel">Role</label>
+                    <select id="editUserRole" class="form-control">
+                        <option value="admin">Admin</option>
+                        <option value="manager">Manager</option>
+                        <option value="user">User</option>
+                    </select>
+                </div>
+                <!-- مكان لعرض رسالة خطأ حقيقية من الباك اند لو تغيير الدور انرفض (مثال: ما بتقدر تغيّر دورك، ما بتقدر تنزّل آخر أدمن...) -->
+                <p id="editUserRoleError" style="display:none; color:#e74c3c; font-size:13px; text-align:right;"></p>
+                <div class="modal-buttons">
+                    <button class="btn-cancel" id="cancelEditUser"><span id="editUserCancel">Cancel</span></button>
+                    <button class="btn-save" id="saveEditUser"><span id="editUserSave">Save</span></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         نافذة إضافة مستخدم
+         ملاحظة API: ما في endpoint لإنشاء مستخدم من طرف الأدمن —
+         التسجيل الحقيقي بيصير بس عبر /register العامة. هاي النافذة
+         محلية بالكامل (localStorage) لحد ما يصير endpoint حقيقي.
+         ============================================================ -->
+    <div id="addUserModal" class="theme-modal">
+        <div class="modal-content" style="max-width:500px;">
+            <div class="modal-header">
+                <h3><i class="fas fa-user-plus"></i> <span id="addUserTitle">Add New User</span></h3>
+                <span class="close-modal" id="closeAddUserModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label id="addUserNameLabel">Full Name</label>
+                    <input type="text" id="addUserName" class="form-control"
+                        data-placeholder-key="addUserNamePlaceholder" placeholder="Enter full name">
+                </div>
+                <div class="form-group">
+                    <label id="addUserEmailLabel">Email Address</label>
+                    <input type="email" id="addUserEmail" class="form-control"
+                        data-placeholder-key="addUserEmailPlaceholder" placeholder="Enter email address">
+                </div>
+                <div class="form-group">
+                    <label id="addUserPhoneLabel">Phone</label>
+                    <input type="tel" id="addUserPhone" class="form-control"
+                        data-placeholder-key="addUserPhonePlaceholder" placeholder="Enter phone number">
+                </div>
+                <div class="form-group">
+                    <label id="addUserPasswordLabel">Password</label>
+                    <input type="password" id="addUserPassword" class="form-control"
+                        data-placeholder-key="addUserPasswordPlaceholder"
+                        placeholder="Enter password (min 6 characters)">
+                </div>
+                <div class="form-group">
+                    <label id="addUserRoleLabel">Role</label>
+                    <select id="addUserRole" class="form-control">
+                        <option value="admin">Admin</option>
+                        <option value="manager">Manager</option>
+                        <option value="user" selected>User</option>
+                    </select>
+                </div>
+                <div class="modal-buttons">
+                    <button class="btn-cancel" id="cancelAddUser"><span id="addUserCancel">Cancel</span></button>
+                    <button class="btn-save" id="saveAddUser"><span id="addUserSave">Add User</span></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة تفاصيل الفندق -->
+    <!-- ============================================================
+         نافذة نقل ملكية فندق (أدمن بس)
+         ملاحظة API: PATCH /api/hotels/{id}/transfer — Body: { user_id }
+         ============================================================ -->
+    <div id="transferHotelModal" class="theme-modal">
+        <div class="modal-content" style="max-width:450px;">
+            <div class="modal-header">
+                <h3><i class="fas fa-exchange-alt"></i> <span id="transferHotelTitle">Transfer Hotel Ownership</span>
+                </h3>
+                <span class="close-modal" id="closeTransferHotelModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="transferHotelId">
+                <p id="transferHotelCurrentOwner" style="font-size:13px; color:var(--text-soft);"></p>
+                <div class="form-group">
+                    <label id="transferHotelNewOwnerLabel">New Owner (Manager)</label>
+                    <select id="transferHotelNewOwner" class="form-control"></select>
+                </div>
+                <div class="modal-buttons">
+                    <button class="btn-cancel" id="cancelTransferHotel"><span
+                            id="transferHotelCancel">Cancel</span></button>
+                    <button class="btn-save" id="saveTransferHotel"><span
+                            id="transferHotelSave">Transfer</span></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="hotelDetailsModal" class="theme-modal">
+        <div class="modal-content" style="max-width:700px; max-height:90vh; overflow-y:auto;">
+            <div class="modal-header">
+                <h3><i class="fas fa-hotel"></i> <span id="hotelDetailsTitle">Hotel Details</span></h3>
+                <span class="close-modal" id="closeHotelDetailsModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div style="display:flex; gap:20px; flex-wrap:wrap;">
+                    <div style="flex:1; min-width:200px;">
+                        <img id="hotelDetailsImage" src=""
+                            style="width:100%; border-radius:12px; border:2px solid var(--gold);">
+                    </div>
+                    <div style="flex:2; min-width:250px;">
+                        <h3 id="hotelDetailsName" style="color:var(--gold);"></h3>
+                        <p id="hotelDetailsDescription" style="color:var(--text-soft); margin-bottom:12px;"></p>
+                        <p><strong id="hotelDetailsCityLabel">City:</strong> <span id="hotelDetailsCity"></span></p>
+                        <p><strong id="hotelDetailsLocationLabel">Location:</strong> <span
+                                id="hotelDetailsLocation"></span></p>
+                        <p><strong id="hotelDetailsRatingLabel">Rating:</strong> <span id="hotelDetailsRating"></span>
+                        </p>
+                        <p><strong id="hotelDetailsRoomsLabel">Rooms:</strong> <span id="hotelDetailsRooms"></span></p>
+                        <p><strong id="hotelDetailsStatusLabel">Status:</strong> <span id="hotelDetailsStatus"></span>
+                        </p>
+                        <div style="margin-top:12px;">
+                            <strong id="hotelDetailsServicesLabel">Services:</strong>
+                            <div id="hotelDetailsServices"
+                                style="display:flex; flex-wrap:wrap; gap:4px; margin-top:4px;"></div>
+                        </div>
+                        <div style="margin-top:12px;">
+                            <strong id="hotelDetailsContactLabel">Contact:</strong>
+                            <div id="hotelDetailsContacts"
+                                style="display:flex; flex-wrap:wrap; gap:8px; margin-top:4px;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div style="margin-top:20px; padding-top:16px; border-top:1px solid var(--border-soft);">
+                    <h4 style="color:var(--gold); font-size:16px;" id="hotelDetailsReviewsTitle">Reviews</h4>
+                    <div id="hotelDetailsReviews"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         روابط JavaScript
+         ============================================================ -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="admin-script.js"></script>
+</body>
+
+</html>

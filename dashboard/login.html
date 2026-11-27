@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">Nuzul - Login</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        body {
+            background: linear-gradient(135deg, #583E1E, #2A1A0E);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Almarai', sans-serif;
+            margin: 0;
+            padding: 20px;
+            position: relative;
+        }
+        .language-toggle-login {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(12px);
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1.5px solid rgba(255, 255, 255, 0.15);
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+        }
+        .language-toggle-login:hover {
+            background: rgba(212, 175, 55, 0.25);
+            border-color: #D4AF37;
+            transform: scale(1.08) rotate(8deg);
+            box-shadow: 0 6px 25px rgba(212, 175, 55, 0.25);
+        }
+        .language-toggle-login i {
+            font-size: 20px;
+            color: #D4AF37;
+            transition: all 0.3s;
+        }
+        .language-toggle-login:hover i {
+            color: #ffffff;
+            transform: rotate(-8deg);
+        }
+        .language-toggle-login #langTextLogin {
+            display: none;
+        }
+        .login-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 32px;
+            padding: 40px;
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .login-logo i {
+            font-size: 48px;
+            color: #D4AF37;
+            margin-bottom: 8px;
+        }
+        .login-logo h2 {
+            color: #D4AF37;
+            font-weight: 800;
+            margin: 0;
+            font-size: 28px;
+        }
+        .login-logo p {
+            color: #583E1E;
+            opacity: 0.6;
+            font-size: 14px;
+            margin-top: 4px;
+        }
+        .login-form {
+            margin-top: 24px;
+        }
+        .login-form .form-group {
+            margin-bottom: 16px;
+            text-align: right;
+        }
+        .login-form .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #583E1E;
+            font-size: 14px;
+            margin-bottom: 6px;
+            text-align: right;
+        }
+        .login-form .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid rgba(88, 62, 30, 0.15);
+            border-radius: 40px;
+            font-size: 15px;
+            text-align: right;
+            font-family: 'Almarai', sans-serif;
+            background: white;
+            color: #452805;
+            transition: all 0.3s;
+        }
+        .login-form .form-group input:focus {
+            outline: none;
+            border-color: #D4AF37;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+        }
+        .login-form .form-group input::placeholder {
+            color: #aaa;
+            font-weight: 400;
+        }
+        .btn-login {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #D4AF37, #E8D5A3);
+            color: #583E1E;
+            border: none;
+            border-radius: 40px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Almarai', sans-serif;
+            margin-top: 4px;
+        }
+        .btn-login:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 16px rgba(212, 175, 55, 0.3);
+        }
+        .error-message {
+            color: #E74C3C;
+            font-size: 13px;
+            margin-top: 12px;
+            display: none;
+        }
+        .error-message.show {
+            display: block;
+        }
+        @media (max-width: 576px) {
+            .login-container {
+                padding: 24px;
+            }
+            .language-toggle-login {
+                top: 12px;
+                right: 12px;
+                width: 40px;
+                height: 40px;
+            }
+            .language-toggle-login i {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="language-toggle-login" id="languageToggleLogin" onclick="toggleLoginLanguage()" title="Toggle Language">
+        <i class="fas fa-globe"></i>
+        <span id="langTextLogin">EN</span>
+    </div>
+
+    <div class="login-container">
+        <div class="login-logo">
+            <i class="fas fa-hotel"></i>
+            <h2 id="loginTitle">Nuzul</h2>
+            <p id="loginSubtitle">Hotel Booking Platform</p>
+        </div>
+
+        <div class="login-form">
+            <div class="form-group">
+                <label id="emailLabel">Email Address</label>
+                <input type="email" id="emailInput" placeholder="Enter email" autocomplete="email">
+            </div>
+            <div class="form-group">
+                <label id="passwordLabel">Password</label>
+                <input type="password" id="passwordInput" placeholder="Enter password" autocomplete="current-password">
+            </div>
+            <div class="error-message" id="errorMessage">❌ Incorrect email or password. Please try again.</div>
+            <button class="btn-login" id="btnLogin" onclick="login()">Login</button>
+        </div>
+    </div>
+
+    <script>
+        var API_BASE_URL = (localStorage.getItem('apiBaseUrl') || 'https://seashell-yak-446971.hostingersite.com/api').replace(/\/+$/, '');
+        var currentLang = 'en';
+
+        var TEXTS = {
+            en: {
+                title: 'Nuzul',
+                subtitle: 'Hotel Booking Platform',
+                emailLabel: 'Email Address',
+                emailPlaceholder: 'Enter email',
+                passwordLabel: 'Password',
+                passwordPlaceholder: 'Enter password',
+                errorMessage: '❌ Incorrect email or password. Please try again.',
+                btnLogin: 'Login',
+                langText: 'EN',
+                pageTitle: 'Nuzul - Login'
+            },
+            ar: {
+                title: 'نزل',
+                subtitle: 'منصة حجز الفنادق',
+                emailLabel: 'البريد الإلكتروني',
+                emailPlaceholder: 'أدخل البريد الإلكتروني',
+                passwordLabel: 'كلمة السر',
+                passwordPlaceholder: 'أدخل كلمة السر',
+                errorMessage: '❌ البريد الإلكتروني أو كلمة السر غير صحيحة. حاول مجدداً.',
+                btnLogin: 'تسجيل الدخول',
+                langText: 'AR',
+                pageTitle: 'نزل - تسجيل الدخول'
+            }
+        };
+
+        function toggleLoginLanguage() {
+            if (currentLang === 'en') {
+                currentLang = 'ar';
+                applyLanguage('ar');
+            } else {
+                currentLang = 'en';
+                applyLanguage('en');
+            }
+        }
+
+        function applyLanguage(lang) {
+            var t = TEXTS[lang];
+            if (!t) return;
+            
+            document.getElementById('langTextLogin').textContent = t.langText;
+            document.getElementById('pageTitle').textContent = t.pageTitle;
+            document.getElementById('loginTitle').textContent = t.title;
+            document.getElementById('loginSubtitle').textContent = t.subtitle;
+            
+            document.getElementById('emailLabel').textContent = t.emailLabel;
+            document.getElementById('emailInput').placeholder = t.emailPlaceholder;
+            document.getElementById('passwordLabel').textContent = t.passwordLabel;
+            document.getElementById('passwordInput').placeholder = t.passwordPlaceholder;
+            document.getElementById('errorMessage').textContent = t.errorMessage;
+            document.getElementById('btnLogin').textContent = t.btnLogin;
+            
+            localStorage.setItem('appLang', lang);
+        }
+
+        // دالة تسجيل الدخول عبر الـ API الفعلي
+        async function login() {
+            var email = document.getElementById('emailInput').value.trim();
+            var password = document.getElementById('passwordInput').value.trim();
+            var errorMessage = document.getElementById('errorMessage');
+            
+            if (!email || !password) {
+                errorMessage.textContent = currentLang === 'en' ? '❌ Please fill in all fields.' : '❌ الرجاء ملء جميع الحقول.';
+                errorMessage.classList.add('show');
+                return;
+            }
+            
+            try {
+                localStorage.setItem('apiBaseUrl', API_BASE_URL);
+
+                const response = await fetch(API_BASE_URL + '/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        email: email,
+                        password: password
+                    })
+                });
+
+                const result = await response.json();
+                const responseData = result && result.data ? result.data : result;
+                const userData = responseData && (responseData.user || responseData.profile || responseData.account || responseData.data) || {};
+                const token = responseData && (responseData.token || responseData.access_token || responseData.jwt || result.token);
+
+                if (response.ok && (result.success || result.status === 'success' || token || userData.email)) {
+                    const resolvedUser = userData && Object.keys(userData).length ? userData : (result.user || {});
+                    const resolvedToken = token || (result && result.token) || '';
+                    
+                    // تطبيع الدور: "man" -> "manager", "admin" etc.
+                    function normalizeRole(roleValue) {
+                        var value = '';
+                        if (Array.isArray(roleValue)) {
+                            value = roleValue[0] || '';
+                        } else if (roleValue && typeof roleValue === 'object') {
+                            value = roleValue.name || roleValue.slug || roleValue.value || '';
+                        } else {
+                            value = String(roleValue || '');
+                        }
+                        value = value.toLowerCase().trim();
+                        if (!value) return 'user';
+                        if (value === 'admin' || value === 'super_admin' || value === 'super-admin') return 'admin';
+                        if (value === 'manager' || value === 'man' || value === 'owner' || value === 'hotel_manager') return 'manager';
+                        return 'user';
+                    }
+                    
+                    const userRole = normalizeRole(
+                        resolvedUser.role ||
+                        resolvedUser.roles ||
+                        resolvedUser.user_role ||
+                        resolvedUser.type ||
+                        'user'
+                    );
+
+                    localStorage.setItem('token', resolvedToken);
+                    localStorage.setItem('userRole', userRole);
+                    localStorage.setItem('currentOwnerId', resolvedUser.id || resolvedUser.owner_id || resolvedUser.user_id || 1);
+                    localStorage.setItem('appLang', currentLang);
+                    localStorage.setItem('userEmail', resolvedUser.email || '');
+                    localStorage.setItem('userName', resolvedUser.full_name || resolvedUser.name || resolvedUser.username || 'Admin');
+                    
+                    if (userRole === 'admin') {
+                        window.location.href = 'index.html';
+                    } else if (userRole === 'manager') {
+                        window.location.href = 'manager-dashboard.html';
+                    } else {
+                        window.location.href = 'index.html';
+                    }
+                } else {
+                    const serverMsg = result.message ? (result.message[currentLang] || result.message.en) : null;
+                    errorMessage.textContent = serverMsg || (currentLang === 'en' ? '❌ Incorrect email or password.' : '❌ البريد الإلكتروني أو كلمة السر غير صحيحة.');
+                    errorMessage.classList.add('show');
+                    document.getElementById('passwordInput').value = '';
+                    document.getElementById('passwordInput').focus();
+                }
+
+            } catch (error) {
+                console.error('API Error:', error);
+                errorMessage.textContent = currentLang === 'en' ? '❌ Connection error. Please try again.' : '❌ خطأ في الاتصال بالسيرفر. حاول مجدداً.';
+                errorMessage.classList.add('show');
+            }
+        }
+
+        // إضافة حدث الضغط على مفتاح Enter لحقول الإدخال
+        document.getElementById('emailInput').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                login();
+            }
+        });
+        document.getElementById('passwordInput').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                login();
+            }
+        });
+
+        // تهيئة اللغة عند تحميل الصفحة
+        var savedLang = localStorage.getItem('appLang');
+        if (savedLang && (savedLang === 'en' || savedLang === 'ar')) {
+            currentLang = savedLang;
+            applyLanguage(savedLang);
+        } else {
+            applyLanguage('en');
+        }
+    </script>
+</body>
+</html>

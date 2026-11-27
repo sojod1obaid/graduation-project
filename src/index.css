@@ -1,0 +1,40 @@
+@import url("https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+:root {
+  --primary-color: #583e1e;
+  --secondary-color: #452805;
+  --text-color: #000000;
+  --text-color-light: #ffffff;
+  --placeholder-color: #605e5e;
+  --font-ar: "Almarai", sans-serif;
+  --font-en: "Roboto", sans-serif;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+/* للغة الإنجليزية (الافتراضية) */
+body {
+  font-family: var(--font-en);
+}
+
+/* للغة العربية (تتغير تلقائياً عند تغيير dir إلى rtl) */
+[dir="rtl"] body {
+  font-family: var(--font-ar);
+}
+button {
+  font-family: var(--font-en);
+}
+
+/* للغة العربية (تتغير تلقائياً عند تغيير dir إلى rtl) */
+[dir="rtl"] button {
+  font-family: var(--font-ar);
+}
+.lang-ar {
+  font-family: var(--font-ar);
+}
+.lang-en {
+  font-family: var(--font-en);
+}

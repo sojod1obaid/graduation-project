@@ -1,0 +1,242 @@
+.my-bookings-page {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+/* قسم العنوان */
+.bookings-header-zone {
+  position: relative;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.bookings-header-zone h2 {
+  color: #452805; /* بني غامق مطابق للهيدر الخاص بك */
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.bookings-header-zone p {
+  color: #666;
+  font-size: 0.95rem;
+}
+
+.back-to-home-btn {
+  position: absolute;
+  right: 0;
+  top: 5px;
+  background: none;
+  border: 1px solid #c5b29b;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.back-to-home-btn:hover {
+  background-color: #fbf9f7;
+}
+
+.back-to-home-btn img {
+  width: 18px;
+  height: 18px;
+}
+
+/* التبويبات الفوقية (Tabs) */
+.bookings-tabs-container {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 30px;
+  border-bottom: 2px solid #eaeaea;
+  padding-bottom: 10px;
+}
+
+.tab-btn {
+  background: none;
+  border: none;
+  padding: 10px 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #777;
+  cursor: pointer;
+  border-radius: 20px;
+  transition: all 0.2s;
+}
+
+.tab-btn.active {
+  background-color: #452805; /* الثيم البني */
+  color: #ffffff;
+}
+
+/* الكروت وتفاصيلها */
+.bookings-list-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.booking-history-card {
+  background: #ffffff;
+  border: 1px solid #e6dfd5;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+  overflow: hidden;
+  transition: transform 0.2s;
+}
+
+.booking-history-card:hover {
+  transform: translateY(-2px);
+}
+
+.booking-card-main-info {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+}
+
+.booking-hotel-thumb {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.booking-details-text {
+  flex: 1;
+}
+
+.card-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.card-top-row h3 {
+  font-size: 1.25rem;
+  color: #333;
+  font-weight: bold;
+}
+
+/* بادجات الحالات بألوان متناسقة ومريحة للعين */
+.booking-status-badge {
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.status-active {
+  background-color: #e3f2fd;
+  color: #0d47a1; /* أزرق للإقامة الحالية */
+}
+
+.status-upcoming {
+  background-color: #fff3e0;
+  color: #e65100; /* برتقالي للمستقبل */
+}
+
+.status-completed {
+  background-color: #e8f5e9;
+  color: #1b5e20; /* أخضر للمنتهي */
+}
+
+.room-info-line {
+  font-size: 0.9rem;
+  color: #555;
+  margin-bottom: 12px;
+}
+
+.booking-dates-row {
+  display: flex;
+  gap: 30px;
+  background: #fbf9f7;
+  padding: 10px 15px;
+  border-radius: 8px;
+}
+
+.date-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.date-block span {
+  font-size: 0.75rem;
+  color: #888;
+}
+
+.date-block strong {
+  font-size: 0.9rem;
+  color: #444;
+}
+
+/* أسفل الكرت الخارجي */
+.booking-card-footer-action {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #fcfbfa;
+  border-top: 1px solid #f2ede6;
+  padding: 12px 20px;
+}
+
+.price-side span {
+  font-size: 0.8rem;
+  color: #666;
+  margin-left: 5px;
+}
+
+.price-side strong {
+  font-size: 1.15rem;
+  color: #bc1200; /* أحمر الفاتورة */
+}
+
+.action-side {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.booking-id-tag {
+  font-size: 0.8rem;
+  color: #999;
+}
+
+/* زر التقييم */
+.rate-stay-btn {
+  background-color: #28a745; /* أخضر مثل زر التقييم لديك */
+  color: white;
+  border: none;
+  padding: 6px 16px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.rate-stay-btn:hover {
+  background-color: #218838;
+}
+
+.no-bookings-placeholder {
+  text-align: center;
+  padding: 40px;
+  color: #999;
+  border: 2px dashed #ddd;
+  border-radius: 12px;
+}
+
+.bookings-loading {
+  text-align: center;
+  padding: 100px 0;
+  font-size: 1.2rem;
+  color: #452805;
+}

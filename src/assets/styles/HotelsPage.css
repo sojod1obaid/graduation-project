@@ -1,0 +1,51 @@
+/* الحاوية الخارجية التي تضمن توسيط الحقل أسفل العنوان */
+.search-input-container {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: 20px;
+  padding: 0 15px; /* لمنع الارتطام بالحواف في الشاشات الصغيرة */
+}
+
+/* صندوق الإدخال الأبيض الكامل (الحاوية الممتدة) */
+.search-input {
+  display: flex;
+  align-items: center;
+  background-color: #ffffff !important; /* خلفية بيضاء ناصعة ممتدة */
+  border-radius: 50px !important; /* حواف دائرية كاملة مثل الصورة تماماً */
+  padding: 12px 25px !important; /* مسافات داخلية متناسقة للأيقونة والنص */
+  width: 100%;
+  max-width: 600px; /* عرض مناسب وممتد للحقل */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15); /* ظل خفيف لمنحه أبعاداً احترافية */
+  border: none !important; /* إلغاء أي حدود افتراضية مشوهة */
+  outline: none !important;
+}
+
+/* حقل الكتابة الفعلي بداخل الصندوق */
+.search-input input {
+  flex: 1;
+  border: none !important;
+  outline: none !important;
+  background: transparent !important; /* جعل خلفية الحقل الافتراضي شفافة */
+  font-size: 1.05rem;
+  color: #333333 !important;
+  text-align: right; /* محاذاة النص والـ Placeholder لليمين */
+  padding: 0 10px 0 0; /* تباعد خفيف من اليمين */
+}
+
+/* تنسيق لون ومظهر النص المؤقت (Placeholder) ليطابق الصورة */
+.search-input input::placeholder {
+  color: var(--primary-color) !important; /* اللون البني/الذهبي الهادئ للنص */
+  opacity: 1;
+}
+
+/* أيقونة البحث الرمادية المتواجدة على اليسار */
+.search-input img {
+  width: 22px; /* حجم متناسق للأيقونة */
+  height: 22px;
+  object-fit: contain;
+  opacity: 0.4; /* جعل لونها رمادياً شفافاً مثل التصميم */
+  order: -1; /* دفع الأيقونة لتظهر في جهة اليسار تماماً قبل النص */
+  margin-left: 0;
+  margin-right: auto;
+}

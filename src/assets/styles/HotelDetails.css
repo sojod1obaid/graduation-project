@@ -1,0 +1,426 @@
+/* إعدادات الصفحة العامة والخلفية الرمادية الفاتحة جداً */
+.hotel-page-wrapper {
+  background-color: #f4f4f4;
+  padding: 40px 20px;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* الحاوية البيضاء الرئيسية الحاضنة للـ 3 أعمدة */
+.hotel-main-grid {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  padding: 30px;
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/* الفواصل العمودية الرمادية الرفيعة بين الأعمدة */
+.vertical-grid-divider {
+  width: 1px;
+  background-color: #e0e0e0;
+  align-self: stretch;
+}
+
+.horizontal-section-divider {
+  height: 1px;
+  background-color: #e0e0e0;
+  margin: 15px 0;
+  width: 100%;
+}
+
+/* ==========================================================================
+   العمود الأول (الأيمن): شبكة الغرف
+   ========================================================================== */
+.rooms-section-column {
+  flex: 3.2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.rooms-grid-layout {
+  display: grid;
+  grid-template-columns: repeat(2, 11fr);
+  gap: 20px;
+}
+
+/* كرت الغرفة */
+.room-card-item {
+  width: 100%;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0px 4px 4px 0px #31090940;
+}
+
+.room-card-img {
+  width: 90%;
+  height: 175px;
+  margin: 10px 12px;
+  object-fit: cover;
+  border: 1px solid #63380633;
+  border-radius: 10px;
+}
+
+.room-card-body {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.room-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bold;
+  color: var(--secondary-color);
+  font-size: 0.95rem;
+}
+
+.room-card-price {
+  color: var(--secondary-color);
+}
+.room-card-price span {
+  color: #4dc663;
+}
+/* قسم العداد داخل الكرت */
+.room-counter-wrapper {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.counter-label {
+  font-size: 0.75rem;
+  color: var(--secondary-color);
+  text-align: center;
+  font-weight: 500;
+}
+
+.counter-action-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.counter-action-row button {
+  width: 27px;
+  height: 19px;
+  border: none;
+  background-color: #e9e9e9;
+  border-radius: 3px;
+  cursor: pointer;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+}
+
+.counter-action-row button:first-of-type {
+  color: #c71400;
+}
+.counter-action-row button:last-of-type {
+  color: #4dc663;
+}
+.counter-action-row input {
+  width: 30px;
+  /* padding: 2px 8px; */
+  text-align: center;
+  border: none;
+  height: 24px;
+  font-size: 0.85rem;
+  background-color: transparent;
+}
+
+/* زر اختيار البني الغامق */
+.room-select-button {
+  background-color: var(--secondary-color);
+  color: #fff;
+  border: none;
+  padding: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: bold;
+  transition: background 0.2s;
+}
+
+.room-select-button:hover {
+  background-color: #361f0b;
+}
+
+/* ==========================================================================
+   العمود الثاني (الأوسط): الخدمات، الموقع، وسائل التواصل
+   ========================================================================== */
+.details-info-column {
+  flex: 1.2;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.services-list-container h3,
+.location-info-container h3 {
+  font-size: 1.4rem;
+  color: var(--secondary-color);
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.services-list-container ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.services-list-container ul li {
+  font-size: 1.2rem;
+  color: var(--secondary-color);
+  margin-bottom: 6px;
+  position: relative;
+  padding-right: 12px;
+}
+
+/* إضافة نقطة مخصصة قبل النص لتماثل الصورة */
+.services-list-container ul li::before {
+  content: "•";
+  color: var(--secondary-color);
+  position: absolute;
+  right: 0;
+  top: -1px;
+}
+
+.location-info-container p {
+  font-size: 1rem;
+  color: var(--secondary-color);
+  margin: 0;
+}
+
+/* قنوات التواصل الاجتماعي */
+.social-media-channels {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  margin-top: 35px;
+}
+
+.social-channel-link {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 22px;
+  text-decoration: none;
+  color: var(--secondary-color);
+  font-size: 0.85rem;
+  direction: ltr; /* لعرض اسم الحساب الإنجليزي بشكل صحيح */
+}
+
+.channel-icon-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   العمود الثالث (الأيسر): الواجهة التعريفية للفندق
+   ========================================================================== */
+.hotel-showcase-column {
+  flex: 1.4;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.main-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 282px;
+}
+
+.showcase-img {
+  width: 100%;
+  border-radius: 12px;
+  object-fit: cover;
+  height: 282px;
+}
+
+/* تصميم علامة النجمة والتقييم في زاوية الصورة المماثل تماماً */
+.rating-star-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background-color: #fff;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.star-icon {
+  width: 22px;
+  height: 22px;
+}
+
+.rating-number {
+  position: absolute;
+  font-size: 0.75rem;
+  font-weight: bold;
+  color: #fff;
+  top: 10px; /* ليتوسط النجمة */
+}
+
+.showcase-text-content h2 {
+  font-size: 1.25rem;
+  color: var(--secondary-color);
+  margin-bottom: 25px;
+}
+
+.showcase-tagline {
+  color: var(--secondary-color);
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+}
+
+.showcase-description {
+  font-size: 1.2rem;
+  color: var(--secondary-color);
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   أزرار التحكم السفلية (احجز الآن / عودة)
+   ========================================================================== */
+.booking-action-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-top: 20px;
+}
+
+/* زر احجز الآن الأخضر */
+.final-book-btn {
+  background-color: #11a12b;
+  color: white;
+  border: none;
+  width: 50%;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.rating-star-badge-svg {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0px 2px 4px rgba(0, 0, 0, 0.2));
+  z-index: 10;
+}
+
+.rating-star-badge-svg svg {
+  width: 100%;
+  height: 100%;
+}
+
+.rating-star-badge-svg span {
+  position: absolute;
+  font-size: 16px;
+  font-weight: bold;
+  color: #fff; /* لون الرقم داخل النجمة، يمكنك جعله داكناً إذا تفضلين مثل #333 */
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+.final-book-btn .card-btn {
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 6px;
+  border: none;
+  background-color: #11a12b;
+  color: white;
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.final-book-btn:hover {
+  background-color: #008f41;
+}
+
+/* زر العودة الأحمر */
+.final-back-btn {
+  background-color: #c71400;
+  color: white;
+  border: none;
+  width: 50%;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.final-back-btn:hover {
+  background-color: #b31a00;
+}
+
+/* ==========================================================================
+   التوافق مع الشاشات الصغيرة والمتوسطة (Responsive)
+   ========================================================================== */
+@media (max-width: 992px) {
+  .hotel-main-grid {
+    flex-direction: column;
+    padding: 20px;
+  }
+  .vertical-grid-divider {
+    display: none;
+  }
+  .rooms-grid-layout {
+    grid-template-columns: 1fr;
+  }
+  .social-media-channels {
+    margin-top: 15px;
+  }
+}

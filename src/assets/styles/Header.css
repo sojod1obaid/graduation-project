@@ -1,0 +1,434 @@
+@import url("https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap");
+
+/* 1. الحاوية الأساسية */
+.navbar-container {
+  position: fixed;
+  background: transparent;
+  top: 30px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+  background-size: cover;
+  min-height: 100px;
+  z-index: 10;
+}
+
+/* 2. جسم الناف بار */
+.navbar-container .navbar-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: rgba(255, 255, 255, 0.9);
+  padding: clamp(15px, 2vh, 30px) clamp(20px, 3vw, 40px);
+  border-radius: 20px;
+  width: 90%;
+  max-width: 1200px;
+}
+
+/* 3. القسم الأيمن (اللوجو والروابط) */
+.navbar-container .navbar-content .right-section {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 4vw, 68px);
+}
+
+/* 4. اللوجو */
+.right-section .logo {
+  width: clamp(70px, 8vw, 110px);
+  height: auto;
+  transition: transform 0.3s ease;
+}
+
+.right-section .logo:hover {
+  transform: scale(1.05);
+}
+
+.right-section .logo img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* 5. الروابط */
+.right-section .links {
+  display: flex;
+  list-style: none;
+  gap: clamp(15px, 4vw, 70px);
+  padding: 0;
+  margin: 0;
+}
+
+.right-section .links a {
+  text-decoration: none;
+  font-size: clamp(14px, 1vw + 10px, 18px);
+  color: #452805;
+  font-weight: 800;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.right-section .links a:hover {
+  color: #99682e;
+}
+
+.right-section .links a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -5px;
+  right: 0;
+  background-color: #99682e;
+  transition: width 0.3s ease;
+}
+
+.right-section .links a:hover::after {
+  width: 100%;
+}
+
+/* 6. الأزرار */
+.left-section .navbar-btns {
+  display: flex;
+  gap: 11px;
+  font-weight: bold;
+}
+
+.left-section .navbar-btns .btn,
+.left-section .navbar-btns .login-btn {
+  transition:
+    transform 0.3s ease,
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
+  border: none;
+  padding: 12px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: clamp(12px, 0.8vw + 8px, 14px);
+  white-space: nowrap;
+}
+
+.left-section .navbar-btns .btn:hover,
+.left-section .navbar-btns .login-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  filter: brightness(1.2);
+}
+
+.left-section .navbar-btns a {
+  text-decoration: none;
+  color: #ffffff;
+}
+
+.left-section .navbar-btns .btn {
+  background-color: #99682e;
+}
+
+.left-section .navbar-btns .login-btn {
+  background-color: #452805;
+}
+
+.user-profile-section {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.user-avatar {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  border: 2px solid #452805;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.user-avatar img {
+  /* width: 100%;
+  height: 100%; */
+  object-fit: cover;
+}
+
+.user-name {
+  font-size: 15px;
+  color: #333;
+}
+
+.navbar-lang-btn {
+  background: transparent;
+  border: 1px solid #452805;
+  color: #452805;
+  padding: 5px 12px;
+  border-radius: 15px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: bold;
+  transition: all 0.2s ease-in-out;
+}
+
+.navbar-lang-btn:hover {
+  background: #452805;
+  color: #ffffff;
+}
+
+/* ---------------------------------------------------- */
+/* القائمة الجانبية (Sidebar) - تتكيف تلقائياً مع اليمين واليسار */
+
+.sidenav-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.4);
+  z-index: 999;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    visibility 0.4s ease,
+    opacity 0.4s ease;
+}
+
+.sidenav-overlay.open {
+  visibility: visible;
+  opacity: 1;
+}
+
+.sidenav-content {
+  position: absolute;
+  top: 0;
+  width: 320px;
+  height: 100%;
+  background-color: #fdfdfd;
+  box-shadow: 2px 0 12px rgba(0, 0, 0, 0.1);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  transition: transform 0.4s ease;
+}
+
+/* التكيف التلقائي لمكان القائمة الجانبية بناءً على اتجاه الموقع (RTL / LTR) */
+[dir="rtl"] .sidenav-content {
+  right: 0;
+  left: auto;
+  transform: translateX(100%);
+}
+
+[dir="rtl"] .sidenav-overlay.open .sidenav-content {
+  transform: translateX(0);
+}
+
+[dir="ltr"] .sidenav-content {
+  left: 0;
+  right: auto;
+  transform: translateX(-100%);
+}
+
+[dir="ltr"] .sidenav-overlay.open .sidenav-content {
+  transform: translateX(0);
+}
+
+/* زر الإغلاق */
+.close-side-btn {
+  position: absolute;
+  top: 30px;
+  background: #f5f5f5;
+  border: 1px solid #e0e0e0;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.close-side-btn:hover {
+  background: #e2e2e2;
+}
+
+[dir="rtl"] .close-side-btn {
+  left: 20px;
+}
+
+[dir="ltr"] .close-side-btn {
+  right: 20px;
+}
+
+.close-side-btn img {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+}
+
+/* شعار القائمة الجانبية */
+.sidenav-logo {
+  margin-top: 10px;
+  margin-bottom: 20px;
+}
+
+.sidenav-logo img {
+  height: 55px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* قسم البروفایل داخل القائمة */
+.sidenav-profile {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.sidenav-avatar {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  margin: 0 auto;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #e0e0e0;
+  border: 2px solid #99682e;
+}
+
+.sidenav-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sidenav-profile h3 {
+  font-size: 18px;
+  color: #333;
+  margin-top: 12px;
+  font-weight: bold;
+}
+
+/* روابط القائمة الجانبية */
+.sidenav-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+}
+
+.sidenav-links li {
+  margin-bottom: 15px;
+}
+
+.sidenav-links a,
+.sidenav-links button {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  text-decoration: none;
+  font-size: 16px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 10px;
+  border-radius: 10px;
+  transition: background 0.2s;
+  color: #452805;
+}
+
+.sidenav-links a:hover,
+.sidenav-links button:hover {
+  background-color: #f7f3ee;
+}
+
+/* اتجاه محتوى الروابط حسب اللغة */
+[dir="rtl"] .sidenav-links a,
+[dir="rtl"] .sidenav-links button {
+  flex-direction: row;
+  justify-content: flex-start;
+  text-align: right;
+}
+
+[dir="ltr"] .sidenav-links a,
+[dir="ltr"] .sidenav-links button {
+  flex-direction: row;
+  justify-content: flex-start;
+  text-align: left;
+}
+
+/* الأيقونات الدائرية داخل القائمة */
+.sidenav-links .icon,
+.sidenav-links .icon-palet,
+.logout-item .logout-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.sidenav-links .icon {
+  border: 1px solid #5b4123;
+}
+
+.sidenav-links .icon-palet {
+  border: 1px solid #4dc663;
+}
+
+.logout-item .logout-icon {
+  border: 1px solid #c71400;
+}
+
+.sidenav-links .icon img,
+.sidenav-links .icon-palet img,
+.logout-item .logout-icon img {
+  width: 50%;
+  height: 50%;
+  object-fit: contain;
+}
+
+.logout-item button {
+  color: #c71400 !important;
+}
+
+/* ---------------------------------------------------- */
+/* الاستجابة للشاشات الصغيرة (Media Queries) */
+
+@media (max-width: 850px) {
+  .navbar-container .navbar-content {
+    flex-direction: column;
+    border-radius: 25px;
+    padding: 20px;
+    gap: 15px;
+  }
+
+  .navbar-container .navbar-content .right-section {
+    flex-direction: column;
+    width: 100%;
+    gap: 15px;
+  }
+
+  .right-section .links {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .right-section .links {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    text-align: center;
+  }
+}

@@ -1,27 +1,16 @@
-Hotel Management Platform (منصة إدارة الفنادق)
+# React + Vite
 
-منصة متكاملة لإدارة الفنادق، مقسمة إلى واجهة مخصصة للعملاء (لتصفح الغرف والحجز) ولوحة تحكم (Dashboard) مخصصة للإدارة لمتابعة العمليات.
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-الميزات الرئيسية
+Currently, two official plugins are available:
 
-واجهة العميل (Client Side): تصفح الغرف المتاحة مع صور وتفاصيل، إمكانية البحث والحجز، وواجهة سريعة وتفاعلية.
-لوحة التحكم (Admin Dashboard): إدارة الحجوزات (قبول/رفض/تعديل)، إدارة الغرف والأسعار، إدارة بيانات النزلاء، وعرض إحصائيات عامة.
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-التقنيات المستخدمة
+## React Compiler
 
-واجهة العميل (Frontend - Client): React.js, HTML5, CSS3
-لوحة التحكم (Frontend - Dashboard): JavaScript (Vanilla JS), HTML, CSS
-الواجهة الخلفية (Backend): PHP
-قاعدة البيانات (Database): MySQL
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-كيفية التشغيل
-استيراد ملف قاعدة البيانات، تشغيل سيرفر PHP، وتشغيل أمر npm start لواجهة React.
+## Expanding the ESLint configuration
 
-فريق العمل
-سجود عبيد (Sojod Obaid) - Information Technology Graduate
-مريم اسماعيل (Mariam Ismail)
-سنا جبولية (Sana Jboulieh)
-
-التواصل
-LinkedIn: Sojod Obaid
-Email: sojodobaid1@gmail.com
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.

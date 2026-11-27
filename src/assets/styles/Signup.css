@@ -1,0 +1,187 @@
+/* إعدادات الخلفية العامة */
+.register-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #f3f4f6;
+  direction: rtl; /* لجعل الاتجاه من اليمين لليسار */
+  padding: 20px;
+}
+
+/* الكارد الرئيسي */
+.register-container {
+  display: flex;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  width: 100%;
+  max-width: 1000px;
+  overflow: hidden;
+  min-height: 600px;
+  padding: 20px 50px;
+  gap: 40px;
+}
+
+/* قسم المدخلات (اليمين) */
+.form-section {
+  flex: 1.2;
+  /* padding: 40px 50px; */
+  display: flex;
+  gap: 30px;
+  flex-direction: column;
+}
+
+.logo-wrapper {
+  text-align: center;
+}
+
+.register-form-logo {
+  height: 70px;
+  width: 70px;
+  object-fit: cover;
+}
+
+.form-section h2 {
+  color: var(--primary-color);
+  font-size: 30px;
+  font-weight: bold;
+}
+
+.form-section .description {
+  color: var(--primary-color);
+  /* width: 70%; */
+  font-size: 20px;
+  line-height: 1.6;
+  font-weight: 400;
+  /* margin-bottom: 30px; */
+}
+
+.form-section form {
+  display: flex;
+  flex-direction: column;
+}
+
+/* صف الاسم الأول والأخير */
+.name-row {
+  display: flex;
+  gap: 15px;
+  width: 100%;
+}
+
+.input-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-section label {
+  font-size: 20px;
+  color: var(--primary-color);
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.form-section input {
+  padding: 12px 15px;
+  border: 1px solid #633806;
+  box-shadow: 0px 4px 4px 0px #00000040;
+
+  border-radius: 8px;
+  font-size: 14px;
+  margin-bottom: 20px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+/* زر التثبيت البني المماثل للصورة */
+.register-submit-btn {
+  background-color: #633806; /* اللون البني متل الصورة */
+  color: white;
+  border: none;
+  padding: 14px;
+  border-radius: 8px;
+  font-size: 20px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s;
+  margin-top: 10px;
+}
+/* رسائل الـ API */
+.msg {
+  font-size: 14px;
+  margin-bottom: 15px;
+  text-align: center;
+}
+.msg.error {
+  color: #d32f2f;
+}
+.msg.success {
+  color: #2e7d32;
+}
+
+/* ------------------------------------------- */
+/* قسم الصور (اليسار) - تطابق تام لتوزيع الأبعاد بالصورة */
+/* ------------------------------------------- */
+
+.images-grid {
+  flex: 1;
+  display: flex;
+  gap: 12px;
+  padding: 20px;
+  background-color: #ffffff;
+  /* للتأكد من أن الطول الكلي للقسم ثابت ويجبر الصور على التمدد داخله */
+  height: 720px;
+}
+
+.grid-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%; /* لتأخذ العمود كامل ارتفاع الحاوية */
+}
+
+.img-box {
+  width: 100%;
+  border-radius: 12px; /* حواف دائرية متناسقة */
+  overflow: hidden;
+  border: 1px solid #91642e; /* البوردر البني المحيط بالصور مثل التصميم */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); /* ظلال خفيفة للعمق */
+}
+/* توزيع النسب لتطابق الصورة المرفقة تماماً */
+/* العمود الأول (يمين قسم الصور): البوكس الأول طويل جداً والثاني قصير جداً */
+.grid-column:nth-child(1) .img-box:nth-child(1) {
+  flex: 1.6;
+}
+.grid-column:nth-child(1) .img-box:nth-child(2) {
+  flex: 0.9;
+}
+
+/* العمود الثاني (يسار قسم الصور): البوكسين متقاربين في الطول لكن السفلي أطول بقليل */
+.grid-column:nth-child(2) .img-box:nth-child(1) {
+  flex: 1.1;
+}
+.grid-column:nth-child(2) .img-box:nth-child(2) {
+  flex: 1.4;
+}
+
+/* لضمان ملء الصورة للبوكس بشكل كامل دون تشويه */
+.img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+/* متجاوب مع الموبايل */
+@media (max-width: 850px) {
+  .register-container {
+    flex-direction: column;
+  }
+  .images-grid {
+    display: none; /* إخفاء الصور في الشاشات الصغيرة لتسهيل التصفح */
+  }
+  .form-section {
+    padding: 30px 20px;
+  }
+}
